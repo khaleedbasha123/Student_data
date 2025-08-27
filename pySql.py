@@ -44,7 +44,7 @@ with sqlite3.connect('my_database.db') as connection:
     query_table = '''
         SELECT * FROM Students;'''
 
-    cursor.execute(query_table)
+    # cursor.execute(query_table)
 
     # fetching methods and storing into all_students
     all_students = cursor.fetchall()
@@ -52,6 +52,28 @@ with sqlite3.connect('my_database.db') as connection:
     for student in all_students:        # printing the fetched data
         print(student)
 
+    # # QUERYING for one student or ID
+    # query_id = '''
+    #     SELECT * FROM Students
+    #         WHERE id = 11;'''
+    # cursor.execute(query_id)
+    # id = cursor.fetchall()
+    # print(id)
+    
+    # UPDATING EXISTING RECORDS
+    update_query = '''
+        UPDATE Students
+            SET age = ?
+                WHERE name = ?;
+    '''
+    # Data for the update
+    new_age = 30
+    name = 'Ranbir Mand'
+
+    # Execute the SQL command with the data
+    cursor.execute(update_query, (new_age, name))
+
     connection.commit()
 
+    print(f"Updated {name} to {new_age}")
     # No need to call connection.close(); it's done automatically!
