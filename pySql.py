@@ -24,12 +24,10 @@ with sqlite3.connect('my_database.db') as connection:
 
     # EXECUTING THE SQL COMMAND
 
-    cursor.execute(table_query)
+    # cursor.execute(table_query)
 
     # print the confirmation message
     print("TABLE created successfully")
-
-
 
     insert_data = '''
         INSERT INTO Students(name, age, email)
@@ -39,7 +37,20 @@ with sqlite3.connect('my_database.db') as connection:
     student_data = [(fake.name(), fake.random_int(min = 18, max = 25), fake.email()) for _ in range(5)]
 
     # EXECUTING THE SQL QUERY
-    cursor.executemany(insert_data, student_data)
+    # cursor.executemany(insert_data, student_data)
+
+    #Querying The Data and Fetching  using fetchone(), fetchmany(), fetchall()
+
+    query_table = '''
+        SELECT * FROM Students;'''
+
+    cursor.execute(query_table)
+
+    # fetching methods and storing into all_students
+    all_students = cursor.fetchall()
+
+    for student in all_students:        # printing the fetched data
+        print(student)
 
     connection.commit()
 
