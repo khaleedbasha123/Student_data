@@ -1,4 +1,8 @@
+from faker import Faker
 import sqlite3
+
+# Initialize Faker
+fake = Faker(['en_IN'])
 
 # Use 'with' to connect to the database (or create one) and automatically close it when done
 with sqlite3.connect('my_database.db') as connection:
@@ -25,21 +29,17 @@ with sqlite3.connect('my_database.db') as connection:
     # print the confirmation message
     print("TABLE created successfully")
 
-    # There are two ways to insert Data into the TABLE. Lets insert a Single Student Data
-    # This way is not secure 
-    # INSERT INTO STUDENTS (name, age, email)
-    # VALUES ('Student 1', 22, Student@college.ac.in);
 
-    # This way is PARAMETERIZED Queries which helps Prevents In SQL Injections
 
     insert_data = '''
         INSERT INTO Students(name, age, email)
         VALUES (?, ?, ?);'''
     
-    student_data = ('student 1', 22, 'student1@college.ac.in')
+    # Inserting Multiple Students Data Using 'Faker' as a TUPLE, A list of tuples where each tuple represents one student’s data. 
+    student_data = [(fake.name(), fake.random_int(min = 18, max = 25), fake.email()) for _ in range(5)]
 
     # EXECUTING THE SQL QUERY
-    cursor.execute(insert_data, student_data)
+    cursor.executemany(insert_data, student_data)
 
     connection.commit()
 
